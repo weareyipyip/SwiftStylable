@@ -95,6 +95,7 @@ private struct StyledButton: View {
 
         self.configuration.label
             // Applied before `textStyle`, so the color of the state wins over the color of the style.
+            // Without a color in the style this is `nil`, so the label keeps the default color.
             .foregroundColor(self.color(
                 normal: style?.foregroundStyle.foregroundColor,
                 highlighted: style?.foregroundStyle.highlightedForegroundColor,
@@ -110,13 +111,13 @@ private struct StyledButton: View {
                 normal: backgroundAndBorderStyle?.backgroundColor,
                 highlighted: backgroundAndBorderStyle?.highlightedBackgroundColor,
                 disabled: backgroundAndBorderStyle?.disabledBackgroundColor
-            )))
+            ) ?? .clear))
             .overlay(shape.strokeBorder(
                 self.color(
                     normal: backgroundAndBorderStyle?.borderColor,
                     highlighted: backgroundAndBorderStyle?.highlightedBorderColor,
                     disabled: backgroundAndBorderStyle?.disabledBorderColor
-                ),
+                ) ?? .clear,
                 lineWidth: backgroundAndBorderStyle?.borderWidth ?? 0
             ))
             .contentShape(shape)
@@ -127,7 +128,8 @@ private struct StyledButton: View {
     // ----------------------------------------------------
 
     /// The color for the current state of the button. A state without its own color uses the normal color.
-    private func color(normal: UIColor?, highlighted: UIColor?, disabled: UIColor?) -> Color {
+    /// Returns `nil` when the style does not define a color.
+    private func color(normal: UIColor?, highlighted: UIColor?, disabled: UIColor?) -> Color? {
         let color: UIColor?
         if !self.isEnabled {
             color = disabled ?? normal
@@ -136,7 +138,7 @@ private struct StyledButton: View {
         } else {
             color = normal
         }
-        return color.map { Color(uiColor: $0) } ?? .clear
+        return color.map { Color(uiColor: $0) }
     }
 
 }
