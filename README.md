@@ -1,13 +1,13 @@
 # SwiftStylable
 
 [![CI Status](http://img.shields.io/travis/Marcel Bloemendaal/SwiftStylable.svg?style=flat)](https://travis-ci.org/Marcel Bloemendaal/SwiftStylable)
-[![Version](https://img.shields.io/cocoapods/v/SwiftStylable.svg?style=flat)](http://cocoapods.org/pods/SwiftStylable)
-[![License](https://img.shields.io/cocoapods/l/SwiftStylable.svg?style=flat)](http://cocoapods.org/pods/SwiftStylable)
-[![Platform](https://img.shields.io/cocoapods/p/SwiftStylable.svg?style=flat)](http://cocoapods.org/pods/SwiftStylable)
+[![Version](https://img.shields.io/github/v/tag/weareyipyip/SwiftStylable?style=flat&label=version)](https://github.com/weareyipyip/SwiftStylable/releases)
+[![License](https://img.shields.io/badge/license-MIT-green?style=flat)](LICENSE)
+[![Platform](https://img.shields.io/badge/platform-iOS%2015%2B-blue?style=flat)](Package.swift)
 
 ## Purpose
 
-SwiftStylable is a framework for defining styles in XCode projects using a property list. It contains a set of UIKit component subclasses that have a 'styleName' property. Setting the propery to the name of a style will make the component adapt the style at runtime, as well as in Interface Builder.
+SwiftStylable is a framework for defining styles in XCode projects using a property list. It contains a set of UIKit component subclasses that have a 'styleName' property. Setting the propery to the name of a style will make the component adapt the style at runtime, as well as in Interface Builder. It also contains extensions to use the same styles in SwiftUI views.
 
 ## Features
 - Define styles in property list
@@ -17,17 +17,31 @@ SwiftStylable is a framework for defining styles in XCode projects using a prope
 - Substyle property allows for variations on a main style
 - Styles are visible in Interface Builder!
 - Change styles at runtime by simply loading a different styles descriptor
+- Use the same styles in SwiftUI (see below)
 - Easily adaptable to support PaintCode images (see below)
 
 ## Installation
 
-SwiftStylable is available through [CocoaPods](http://cocoapods.org). To install
-it, make sure you have in your Podfile, and simply add the following to your Podfile:
+SwiftStylable is available through [Swift Package Manager](https://www.swift.org/documentation/package-manager/).
 
-```ruby
-use_frameworks!
-pod "SwiftStylable"
+To add it to an Xcode project, select File > Add Package Dependencies and enter the URL of this repository:
+
 ```
+https://github.com/weareyipyip/SwiftStylable.git
+```
+
+To add it to another Swift package, add the following to the dependencies in your 'Package.swift':
+
+```swift
+.package(url: "https://github.com/weareyipyip/SwiftStylable.git", from: "2.2.2")
+```
+
+And add it to the dependencies of your target:
+
+```swift
+.target(name: "YourTarget", dependencies: ["SwiftStylable"])
+```
+
 ## Requirements
 - iOS 15 or higher
 
@@ -177,6 +191,79 @@ The following components are currently available:
 The following components are currently available:
 
 - STLayoutConstraint
+
+## Using styles in SwiftUI
+
+The styles, colors and dimensions from your 'styles.plist' can also be used in SwiftUI views. This is useful for projects that combine UIKit and SwiftUI, because both use the same styles. Import SwiftStylable in your view to use the following extensions:
+
+| | UIKit | SwiftUI |
+| --- | --- | --- |
+| Text | STLabel with 'text' | `.textStyle("styleName")` |
+| Styled text | STLabel with 'styledText' | `.styledTextStyle("styleName")` |
+| Color | `Styles.shared.colorNamed("colorName")` | `Color.styled("colorName", fallback: .black)` |
+| Background and border | STView | `.backgroundAndBorderStyle("styleName")` |
+| Button | STButton | `.buttonStyle(.styled("styleName"))` |
+| Dimension | `Styles.shared.dimensionNamed("dimensionName")` | `Styles.shared.dimensionNamed("dimensionName")` |
+
+```swift
+import SwiftUI
+import SwiftStylable
+
+struct MessageView: View {
+
+    var body: some View {
+        VStack {
+            Text("Title")
+                .textStyle("header1Text")
+            Text("Message")
+                .styledTextStyle("contentText", substyle: "emphasisSubstyle")
+            Button("Close") {}
+                .buttonStyle(.styled("roundedButton"))
+        }
+        .padding()
+        .backgroundAndBorderStyle("contentArea")
+    }
+
+}
+```
+
+### Text
+
+Use `textStyle` to apply the font, foregroundColor and fullUppercaseText of a style. A font with a `textStyle` scales with the text size of iOS.
+
+Use `styledTextStyle` to apply the 'styledTextAttributes' of a style. The supported attributes are font, foregroundColor, kern, lineSpacing and alignment. The fullUppercaseText of the style is applied as well. The other attributes, such as lineHeightMultiple, underlineStyle and strikethroughStyle, are not supported yet, and the font does not scale with the text size of iOS.
+
+Both have an optional `substyle`, which overrides the properties it defines, just like 'substyleName' on a component.
+
+On iOS 15, kern is only applied when `styledTextStyle` is called directly on a `Text`. From iOS 16 on it works on any view.
+
+### Colors
+
+`Color.styled` returns the color with the given name. The `fallback` is used when there is no color with that name.
+
+### Background and border
+
+`backgroundAndBorderStyle` applies the backgroundColor, borderColor, borderWidth and cornerRadius of a style. The content of the view is not clipped to the corner radius.
+
+### Buttons
+
+The `styled` button style applies the font, fullUppercaseText, foregroundColor, backgroundColor, borderColor, borderWidth and cornerRadius of a style, including the highlighted and disabled colors. By default a button fills the available width and is at least 48 points high. You can change this with the following parameters:
+
+- height: a fixed height
+- minHeight: another minimum height, used when there is no fixed height
+- fillsWidth: set this to false to make the button as wide as its label
+
+```swift
+Button("Close") {}
+    .buttonStyle(.styled("roundedButton", height: 44, fillsWidth: false))
+```
+
+### Good to know
+
+- A style name that does not exist does not give a warning in SwiftUI. The view then keeps its default look.
+- SwiftUI views do not update automatically when you load a different styles descriptor at runtime. They use the new styles the next time SwiftUI updates the view.
+
+The example project in the 'Example' folder has a screen with a switch between UIKit and SwiftUI, to compare the two.
 
 ## PaintCode support
 
