@@ -589,6 +589,83 @@
 			<key>spacing</key>
 			<integer>50</integer>
 		</dict>
+		<key>=== Style Comparison ===</key>
+		<dict/>
+		<key>emphasisSubstyle</key>
+		<dict>
+			<key>foregroundColor</key>
+			<string>emphasisColor</string>
+			<key>styledTextAttributes</key>
+			<dict>
+				<key>foregroundColor</key>
+				<string>emphasisColor</string>
+			</dict>
+		</dict>
+		<key>uppercaseText</key>
+		<dict>
+			<key>parent</key>
+			<string>contentText</string>
+			<key>fullUppercaseText</key>
+			<true/>
+		</dict>
+		<key>dynamicBodyText</key>
+		<dict>
+			<key>parent</key>
+			<string>contentText</string>
+			<key>font</key>
+			<dict>
+				<key>textStyle</key>
+				<string>body</string>
+			</dict>
+		</dict>
+		<key>spacedCenteredText</key>
+		<dict>
+			<key>parent</key>
+			<string>contentText</string>
+			<key>styledTextAttributes</key>
+			<dict>
+				<key>foregroundColor</key>
+				<string>defaultForegroundColor</string>
+				<key>kern</key>
+				<integer>2</integer>
+				<key>lineSpacing</key>
+				<integer>8</integer>
+				<key>alignment</key>
+				<string>center</string>
+			</dict>
+		</dict>
+		<key>borderedArea</key>
+		<dict>
+			<key>backgroundColor</key>
+			<string>dividerColor</string>
+			<key>borderColor</key>
+			<string>emphasisColor</string>
+			<key>borderWidth</key>
+			<integer>3</integer>
+			<key>cornerRadius</key>
+			<integer>16</integer>
+		</dict>
+		<key>statefulButton</key>
+		<dict>
+			<key>parent</key>
+			<string>roundedButton</string>
+			<key>highlightedForegroundColor</key>
+			<string>secondaryActionForegroundColor</string>
+			<key>disabledForegroundColor</key>
+			<string>defaultForegroundColor</string>
+			<key>disabledBackgroundColor</key>
+			<string>dividerColor</string>
+			<key>borderWidth</key>
+			<integer>2</integer>
+			<key>borderColor</key>
+			<string>defaultForegroundColor</string>
+			<key>highlightedBorderColor</key>
+			<string>secondaryActionForegroundColor</string>
+			<key>disabledBorderColor</key>
+			<string>dividerColor</string>
+			<key>cornerRadius</key>
+			<integer>8</integer>
+		</dict>
 	</dict>
 </dict>
 </plist>

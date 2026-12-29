@@ -21,6 +21,7 @@
 		F734DA622085D6E20097FE6B /* Poppins-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F734DA5B2085D6E20097FE6B /* Poppins-Medium.ttf */; };
 		F734DA642085D7970097FE6B /* styles.plist in Resources */ = {isa = PBXBuildFile; fileRef = F734DA632085D7970097FE6B /* styles.plist */; };
 		F734DA712085D6E20097FE6B /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = F734DA702085D6E20097FE6B /* SceneDelegate.swift */; };
+		F734DA812085D6E20097FE6B /* StyleComparisonView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F734DA802085D6E20097FE6B /* StyleComparisonView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -39,6 +40,7 @@
 		F734DA5B2085D6E20097FE6B /* Poppins-Medium.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = Poppins-Medium.ttf; sourceTree = "<group>"; };
 		F734DA632085D7970097FE6B /* styles.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = styles.plist; sourceTree = "<group>"; };
 		F734DA702085D6E20097FE6B /* SceneDelegate.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
+		F734DA802085D6E20097FE6B /* StyleComparisonView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = StyleComparisonView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -99,6 +101,7 @@
 				F734DA532085D6E20097FE6B /* Style */,
 				F734DA582085D6E20097FE6B /* ViewController.swift */,
 				467EC9A42987CE170056BE9D /* AccessibilityViewController.swift */,
+				F734DA802085D6E20097FE6B /* StyleComparisonView.swift */,
 			);
 			path = View;
 			sourceTree = "<group>";
@@ -211,6 +214,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				467EC9A52987CE170056BE9D /* AccessibilityViewController.swift in Sources */,
+				F734DA812085D6E20097FE6B /* StyleComparisonView.swift in Sources */,
 				F734DA602085D6E20097FE6B /* StyleKit.swift in Sources */,
 				F734DA5C2085D6E20097FE6B /* AppDelegate.swift in Sources */,
 				F734DA712085D6E20097FE6B /* SceneDelegate.swift in Sources */,
